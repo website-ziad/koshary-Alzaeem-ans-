@@ -182,10 +182,15 @@ setInterval(()=>{let ex=0;document.querySelectorAll('[data-end]').forEach(e=>{co
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.dp=e;if(S.p=='home')R()});function inst(){dp.prompt();dp=null;R()}
 applyIcon();R();
 geo(p=>{S.me=p;nearest();if(S.p=='loc'&&!sp)R()});
-setTimeout(()=>{$('#sp').style.display='none';mdl(INFO+'<button class="b" style="width:100%" onclick="mdl()">فهمت</button>');},3000);
-</script></body></html>
-<script>
-// إصلاح الصوت فقط
-if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()};setTimeout(function(){speechSynthesis.getVoices()},1000)}
+setTimeout(()=>{$('#sp').style.display='none';mdl(INFO+'<button class="b" style="width:100%" onclick="mdl()">فهمت</button>');},3000);thesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()};setTimeout(function(){speechSynthesis.getVoices()},1000)}
 speak = function(){const s=speechSynthesis;if(sp){stopV();return}const ls=[...document.querySelectorAll('#pg .ln')].filter(e=>(e.dataset.say||e.innerText||'').trim());if(!ls.length){toast('مفيش نص يتقرأ');return}sp=1;vbs();let i=0;const nx=()=>{clearTimeout(swd);clearTimeout(sfb);unh();if(!sp)return;if(i>=ls.length){sp=0;vbs();return}const el=ls[i++],tx=(el.dataset.say||el.innerText).replace(/\s+/g,' ').trim(),u=new SpeechSynthesisUtterance(tx);let vs=[];try{vs=s.getVoices()||[]}catch(e){}let v=vs.find(x=>(x.lang||'').replace('_','-')=='ar-EG')||vs.find(x=>(x.lang||'').toLowerCase().startsWith('ar'))||vs[0];let dn=0;su=u;u.lang='ar-EG';if(v)u.voice=v;u.rate=.9;const hl=()=>{if(!sp||dn)return;unh();el.classList.add('hl');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},fin=w=>{if(dn)return;dn=1;clearTimeout(swd);clearTimeout(sfb);if(!sp)return;if(w)try{s.cancel()}catch(e){}setTimeout(nx,w?150:0)};u.onstart=hl;u.onend=()=>fin(0);u.onerror=()=>fin(0);sfb=setTimeout(hl,500);swd=setTimeout(()=>fin(1),5000+tx.length*200);try{s.resume()}catch(e){}try{s.speak(u)}catch(e){fin(1)}};try{s.cancel()}catch(e){}setTimeout(nx,200)};
+</scribt>
+  <script>
+function testVoice(){
+var u = new SpeechSynthesisUtterance("اهلا بيك");
+u.lang = "ar-EG";
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+}
+speak = testVoice;
 </script>
